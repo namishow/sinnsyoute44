@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：明治政府の成立</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0f766e 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-scroll"></i> 高校日本史探究 プリントNo.44 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>明治政府の成立マスタークイズ</span>
+        </h1>
+        <p class="text-teal-100 text-xs md:text-sm mt-1">大政奉還・王政復古の大号令・戊辰戦争・五箇条の誓文・五榜の掲示・政体書・版籍奉還・廃藩置県・太政官制・四民平等・秩禄処分・徴兵令・警察制度まで完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-teal-800 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-landmark"></i><i class="fa-solid fa-sun"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">明治政府の成立 全24問マスタークイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                プリントNo.44の全範囲（明治時代スタート〜中央集権体制・身分制改革・徴兵令・警察制度まで）を徹底網羅した4択小テストです。<br>
+                大政奉還・王政復古の大号令・小御所会議、戊辰戦争（鳥羽・伏見〜五稜郭）、五箇条の誓文・五榜の掲示・政体書、版籍奉還・廃藩置県、藩閥政府の要人、四民平等・秩禄処分、徴兵令（血税一揆）、警視庁創設まで完全収録！
+            </p>
+
+            <div class="bg-teal-50/90 rounded-2xl p-4 mb-6 text-left border border-teal-200">
+                <h3 class="font-bold text-teal-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-teal-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 試験後に復習できる「プリント44要点まとめ」カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-indigo-700 to-teal-700 hover:from-indigo-600 hover:to-teal-600 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-teal-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-teal-700 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 24</span>
+                    <span id="combo-badge" class="hidden bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-teal-700 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-teal-700 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-teal-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-teal-700 tracking-wider uppercase">明治政府の成立 (No.44)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-teal-700 mb-4">ランク判定中...</p>
+
+            <div class="bg-teal-50/90 rounded-2xl p-5 mb-5 border border-teal-200">
+                <div class="text-xs text-teal-900 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-teal-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-teal-900">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-teal-950">24問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-teal-700 hover:bg-teal-600 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント44要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-teal-100/80 text-xs">
+        高校日本史探究 授業プリントNo.44「明治政府の成立」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-teal-700"></i> 明治政府の成立（プリントNo.44）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">プリント44の最重要ポイントを一気に整理しよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-200">
+                    <span class="font-bold text-indigo-900 block mb-1">🌅 1. 王政復古と戊辰戦争（1867〜69）</span>
+                    <ul class="list-disc list-inside space-y-1 text-indigo-950">
+                        <li><b>大政奉還（1867.10.14）</b>：徳川慶喜が政権返上を上表。同日、薩長に<b>討幕の密勅</b>。</li>
+                        <li><b>王政復古の大号令（1867.12.9）</b>：摂政・関白・幕府・京都守護職・京都所司代を廃止し、<b>三職（総裁・議定・参与）</b>を設置。同夜の<b>小御所会議</b>で徳川慶喜に<b>辞官納地</b>を決定。</li>
+                        <li><b>戊辰戦争（1868〜69）</b>：<b>鳥羽・伏見の戦い</b>（1868.1）→相楽総三（赤報隊）の「偽官軍」事件→<b>江戸無血開城</b>（西郷隆盛・勝海舟会談、1868.4）→上野戦争（彰義隊）→北越戦争（長岡藩家老・河井継之助）→会津戦争（白虎隊・<b>奥羽越列藩同盟</b>瓦解）→箱館五稜郭の戦い（<b>榎本武揚</b>降伏、1869.5）。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-teal-50 rounded-xl border border-teal-200">
+                    <span class="font-bold text-teal-900 block mb-1">🏛️ 2. 基本方針の明示と中央集権化</span>
+                    <ul class="list-disc list-inside space-y-1 text-teal-950">
+                        <li><b>五箇条の誓文（1868.3.14）</b>：由利公正・福岡孝弟起草、木戸孝允修正。公議世論の尊重・開国和親。翌15日、民衆統制の<b>五榜の掲示</b>（五倫の道・徒党／強訴／逃散禁止・切支丹邪宗門禁止）。</li>
+                        <li><b>政体書（1868.閏4）</b>：福岡孝弟・副島種臣起草。三権分立的体制（太政官七官制）・高級官吏互選・府藩県三治制。同年、江戸を<b>東京</b>に改称、<b>明治改元（一世一元の制）</b>、<b>神仏分離令</b>。</li>
+                        <li><b>版籍奉還（1869.6）</b>：薩長土肥4藩主の建白（1月）を受け実行。旧藩主を<b>知藩事</b>に任命（家禄支給）。二官六省制へ。</li>
+                        <li><b>廃藩置県（1871.7）</b>：<b>御親兵</b>1万（薩・長・土）を背景に断行。知藩事罷免（東京居住）、中央から<b>府知事・県令</b>派遣。<b>太政官三院制（正院・左院・右院）</b>成立。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-900 block mb-1">⚔️ 3. 身分制改革・秩禄処分・徴兵令・警察</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>四民平等</b>：<b>華族</b>（公卿・大名）・<b>士族</b>（武士）・<b>平民</b>（庶民）に整理。平民の苗字許可、華士族との通婚・職業・居住の自由、<b>身分解放令（1871）</b>、<b>壬申戸籍（1872）</b>。</li>
+                        <li><b>秩禄処分</b>：1873年秩禄奉還の法→1876年<b>金禄公債証書</b>発行で禄制全廃。「<b>士族の商法</b>」で没落、<b>屯田兵制度</b>などで授産。</li>
+                        <li><b>徴兵令（1873.1）</b>：大村益次郎構想→山県有朋実現（1872年徴兵告諭）。国民皆兵だが広範な免役規定（戸主・嗣子・官吏・学生・代人料270円）あり。「血税」の誤解から<b>血税一揆</b>発生。</li>
+                        <li><b>警察制度</b>：1871年東京府に<b>邏卒</b>→1872年司法省統轄→1874年<b>内務省</b>統轄・東京に<b>警視庁</b>設置。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound Effects Synthesizer
+        // ==========================================
+        class SoundManager {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+            init() {
+                try {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (AudioCtx) {
+                            this.ctx = new AudioCtx();
+                        }
+                    }
+                    if (this.ctx && this.ctx.state === 'suspended') {
+                        this.ctx.resume();
+                    }
+                } catch (e) {
+                    console.warn('Web Audio API init skipped:', e);
+                }
+            }
+            playTone(freq, type, startTime, duration, volume = 0.2) {
+                if (!this.enabled || !this.ctx) return;
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, startTime);
+                    gain.gain.setValueAtTime(volume, startTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(startTime);
+                    osc.stop(startTime + duration);
+                } catch (e) {
+                    console.warn('Audio playback error:', e);
+                }
+            }
+            playCorrect() {
+                this.init();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                // ピンポン♪（明るく爽やかな2音和音）
+                this.playTone(659.25, 'sine', now, 0.16, 0.25);        // E5
+                this.playTone(880.00, 'sine', now + 0.13, 0.35, 0.28); // A5
+                this.playTone(1318.5, 'triangle', now + 0.13, 0.35, 0.12); // E6
+            }
+            playWrong() {
+                this.init();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                // ブブー（低音の不協和音）
+                this.playTone(146.83, 'sawtooth', now, 0.22, 0.2);        // D3
+                this.playTone(138.59, 'sawtooth', now + 0.18, 0.32, 0.2); // C#3
+            }
+            playFinish() {
+                this.init();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                // ファンファーレ♪
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((n, i) => {
+                    this.playTone(n, 'triangle', now + i * 0.12, 0.35, 0.22);
+                });
+            }
+        }
+
+        const sound = new SoundManager();
+
+        function toggleSound() {
+            sound.enabled = !sound.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sound.enabled) {
+                sound.init();
+                icon.className = 'fa-solid fa-volume-high text-teal-700';
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-gray-400';
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (24 Questions - Sheet No.44)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 大政奉還・討幕の密勅・王政復古の大号令 (No.44)",
+                question: "1867年12月9日に発せられた「王政復古の大号令」の内容と、同日夜に開かれた「小御所会議」の決定に関する説明として、誤っているものはどれか？",
+                correctAnswer: "徳川慶喜を初代総裁に任命し、江戸幕府の将軍職と全国400万石の幕領（天領）をそのまま永久に保障することを決定した。",
+                dummyAnswers: [
+                    "摂政・関白・幕府・京都守護職・京都所司代などの従来の官職を廃止し、新たに「三職（総裁・議定・参与）」を設置した。",
+                    "「諸事神武創業ノ始メニ原ツキ」と宣言され、朝廷（天皇）を中心とした新政府の樹立が表明された。",
+                    "同日夜の小御所会議では、岩倉具視・大久保利通らの主張により、徳川慶喜に対する「辞官納地（内大臣の辞職と領地の返納）」が決定された。"
+                ],
+                explanation: "1867年10月14日の大政奉還・討幕の密勅に続き、12月9日の「王政復古の大号令」で摂関・幕府・京都守護職・京都所司代が廃止されて三職が置かれ、小御所会議で徳川慶喜への「辞官納地」が命じられました！"
+            },
+            {
+                category: "2. 戊辰戦争の勃発と江戸無血開城 (No.44)",
+                question: "1868年（慶応4年）1月に始まる戊辰戦争の初期の展開に関する説明として、正しいものはどれか？",
+                correctAnswer: "鳥羽・伏見の戦いで薩長中心の新政府軍が旧幕府軍を破り、その後、西郷隆盛と勝海舟の会談によって江戸城総攻撃は中止され江戸無血開城が実現した。",
+                dummyAnswers: [
+                    "鳥羽・伏見の戦いで旧幕府軍が圧勝して京都を占領したため、明治天皇は北海道の五稜郭へ亡命した。",
+                    "江戸城総攻撃が断行されて江戸の町は完全に焼き払われ、勝海舟は上野寛永寺で自刃した。",
+                    "相楽総三率いる赤報隊が江戸城一番乗りを果たし、相楽総三が初代内閣総理大臣に就任した。"
+                ],
+                explanation: "1868年1月の鳥羽・伏見の戦いで勝利した新政府軍（錦の御旗を掲げた官軍）は東海道・東山道・北陸道から江戸へ進撃し、3月の西郷隆盛・勝海舟会談を経て4月に江戸無血開城が実現しました！"
+            },
+            {
+                category: "3. 相楽総三（赤報隊）と上野戦争・長岡城の戦い (No.44)",
+                question: "戊辰戦争の過程で起きた諸事件に関する次の記述のうち、誤っているものはどれか？",
+                correctAnswer: "上野戦争では、長岡藩家老の河井継之助が上野寛永寺に立てこもり、1年間にわたって新政府軍を撃退し続けた。",
+                dummyAnswers: [
+                    "東山道を進撃した赤報隊の相楽総三は、新政府が掲げた「年貢半減令」を宣伝したが、財政難から方針転換した新政府によって「偽官軍」とされ諏訪で処刑された。",
+                    "1868年5月、江戸の上野寛永寺に立てこもった旧幕臣の彰義隊は、大村益次郎指揮する新政府軍の総攻撃により1日で壊滅した（上野戦争）。",
+                    "北越戦争では、局外中立を求めた長岡藩家老の河井継之助が新政府軍と激しく戦ったが、1868年7月に長岡城は落城した。"
+                ],
+                explanation: "上野寛永寺に立てこもったのは旧幕臣の「彰義隊」（大村益次郎の指揮で1日で鎮圧）で、長岡城の戦い（北越戦争）で新政府軍を苦しめたのが長岡藩家老の「河井継之助」です！"
+            },
+            {
+                category: "4. 会津戦争・奥羽越列藩同盟と五稜郭の戦い (No.44)",
+                question: "戊辰戦争の後半から終結（1868年夏〜1869年5月）に至る経過として、正しいものはどれか？",
+                correctAnswer: "東北諸藩は「奥羽越列藩同盟」を結んで抵抗し、会津戦争では白虎隊や娘子軍も戦ったが敗北し、最後に箱館の五稜郭に拠った榎本武揚が1869年5月に降伏して戊辰戦争が終結した。",
+                dummyAnswers: [
+                    "東北諸藩の奥羽越列藩同盟が新政府軍を破ったため、東北地方は「奥羽共和国」として明治政府から独立した。",
+                    "箱館の五稜郭に立てこもった西郷隆盛は、ロシア艦隊の援軍を得て新政府軍を全滅させた。",
+                    "会津藩は一度も戦うことなく1867年10月に新政府へ無条件降伏し、白虎隊はそのまま近衛兵となった。"
+                ],
+                explanation: "会津・庄内藩追討に対して東北諸藩が結成した「奥羽越列藩同盟」も会津若松城落城（1868.9）で瓦解し、旧幕府海軍副総裁・榎本武揚らが蝦夷地の箱館（五稜郭）で抗戦した箱館戦争の終結（1869.5）をもって戊辰戦争は終わりました。"
+            },
+            {
+                category: "5. 五箇条の誓文（1868年3月14日） (No.44)",
+                question: "1868年3月14日、明治天皇が天地神明に誓う形で発布した新政府の基本方針「五箇条の誓文」に関する説明として、正しいものはどれか？",
+                correctAnswer: "越前藩出身の由利公正と土佐藩出身の福岡孝弟が起草し、長州藩出身の木戸孝允が修正を加えたもので、公議世論の尊重や開国和親の方針を示した。",
+                dummyAnswers: [
+                    "大老・井伊直弼が起草したもので、キリスト教の布教自由と全国民の普通選挙権を保障する内容であった。",
+                    "徳川慶喜が二条城で発布したもので、鎖国体制の永久維持と攘夷の即刻決行を誓う内容であった。",
+                    "西郷隆盛と勝海舟が江戸薩摩藩邸で起草したもので、すべての士族に永久に年貢徴収権を認める内容であった。"
+                ],
+                explanation: "「広ク会議ヲ興シ万機公論ニ決スベシ」「智識ヲ世界ニ求メ大ニ皇基ヲ振起スベシ」などの五箇条の誓文は、由利公正（原案）→福岡孝弟（修正）→木戸孝允（最終修正）によって作成されました！"
+            },
+            {
+                category: "6. 五榜の掲示（1868年3月15日） (No.44)",
+                question: "五箇条の誓文の翌日（1868年3月15日）に、新政府が民衆に対して立てた高札「五榜の掲示」の内容として、誤っているものはどれか？",
+                correctAnswer: "農民・町人による一揆や徒党・強訴の自由を認め、キリスト教信仰を国教として奨励した。",
+                dummyAnswers: [
+                    "第一札で、君臣の義・父子の親・夫婦の別・長幼の序・朋友の信という儒教道徳（五倫の道）を守るよう命じた。",
+                    "第二札で、大勢が申し合わせる「徒党」、強いて願い事を企てる「強訴」、居住町村を立ち退く「逃散」を厳しく禁止した。",
+                    "第三札で、「切支丹邪宗門ノ儀ハ堅ク御制禁タリ」として、旧幕府に引き続きキリスト教を禁止した。"
+                ],
+                explanation: "五箇条の誓文が朝廷・諸侯・知識層向けの新方針だったのに対し、翌日の「五榜の掲示」は一般民衆向けに旧幕府の統治政策（五倫の道・徒党強訴逃散の禁止・キリスト教禁止・外国人殺害禁止・脱走禁止）を引き継いだものです！"
+            },
+            {
+                category: "7. 政体書（1868年閏4月）と1868年の重要施策 (No.44)",
+                question: "1868年閏4月に福岡孝弟・副島種臣が起草して公布された「政体書」および同年の新政府の施策に関する説明として、誤っているものはどれか？",
+                correctAnswer: "政体書によって全国のすべての藩が完全に廃止され、知藩事もすべて罷免されて東京へ移住させられた。",
+                dummyAnswers: [
+                    "太政官にすべての権力を集中させつつ、その内部を議政官（立法）・行政官などの五官（行政）・刑法官（司法）に分ける三権分立的体制（アメリカ合衆国憲法を模倣）をとった。",
+                    "高級官吏の互選（公選）制度を定めるとともに、全国を府・藩・県に分ける「府藩県三治制」を採用した。",
+                    "1868年には、江戸を「東京」と改称（事実上の東京遷都）し、年号を「明治」と改めて「一世一元の制」を定め、神仏分離令も発布した。"
+                ],
+                explanation: "1868年の政体書段階ではまだ藩が存在する「府藩県三治制」でした！すべての藩が廃止され知藩事が罷免されるのは1871年の「廃藩置県」です。"
+            },
+            {
+                category: "8. 版籍奉還（1869年）の意義と限界 (No.44)",
+                question: "大久保利通・木戸孝允らの画策により、1869年1月に薩長土肥の4藩主が建白し、同年6月に全藩主に命じられた「版籍奉還」に関する説明として、正しいものはどれか？",
+                correctAnswer: "全国の土地（版図）と人民（戸籍）を天皇に返還させ、旧藩主は「知藩事」という地方官に任命されたが、藩内の租税徴収権や軍事権はなお各藩に属していた。",
+                dummyAnswers: [
+                    "すべての旧藩主が即座に領地を追放されて平民となり、各藩の軍隊は完全に解散された。",
+                    "版籍奉還と同時に、大名・武士への家禄や賞典禄の支給がすべて完全に廃止された。",
+                    "版籍奉還は徳川慶喜の命令で行われ、全国の藩をすべて幕府の直轄領（天領）に編入した。"
+                ],
+                explanation: "版籍奉還（1869.6）によって大名と領民の主従関係は否定され旧藩主は政府の地方官「知藩事」となりましたが、旧藩主がそのまま旧領を治め、租税・軍事権も残っていたため不徹底でした！"
+            },
+            {
+                category: "9. 廃藩置県（1871年7月）の断行 (No.44)",
+                question: "1871年7月、明治政府が薩摩・長州・土佐の3藩から集めた約1万人の直属軍隊を背景に断行した「廃藩置県」の内容として、誤っているものはどれか？",
+                correctAnswer: "旧藩主は引き続き「知藩事」として旧領にとどまり、独自の藩兵と徴税権を維持することが認められた。",
+                dummyAnswers: [
+                    "廃藩置県断行の軍事的裏付けとして、薩摩・長州・土佐の3藩から約1万人の「御親兵」を東京に集結させた。",
+                    "全国の藩をすべて廃止して府と県に統一し（当初3府302県→同年末3府72県→1888年3府43県）、中央集権体制を確立した。",
+                    "旧藩主（知藩事）をすべて罷免して東京居住を命じ、かわりに中央政府から「府知事」「県令」を派遣した。"
+                ],
+                explanation: "廃藩置県（1871.7）により、知藩事は罷免されて東京居住を命じられ、中央から府知事・県令が派遣されたことで名実ともに中央集権国家が成立しました！"
+            },
+            {
+                category: "10. 明治初期の中央官制の変遷 (No.44)",
+                question: "版籍奉還後（1869年）および廃藩置県後（1871年）の中央官制の改革に関する組み合わせとして、正しいものはどれか？",
+                correctAnswer: "版籍奉還後：二官六省制（神祇官・太政官と六省） ／ 廃藩置県後：太政官三院制（正院・左院・右院）",
+                dummyAnswers: [
+                    "版籍奉還後：内閣制度（内閣総理大臣と各国務大臣） ／ 廃藩置県後：鎌倉幕府の三職制（侍所・政所・問注所）",
+                    "版籍奉還後：太政官三院制（正院・左院・右院） ／ 廃藩置県後：三奉行制（寺社・町・勘定奉行）",
+                    "版籍奉還後：五摂家合議制 ／ 廃藩置県後：枢密院単独統治制"
+                ],
+                explanation: "中央官制は「三職（1867）→政体書の七官制（1868）→版籍奉還後の二官六省制（1869・神祇官と太政官）→廃藩置県後の太政官三院制（1871・正院・左院・右院）」と発展しました！"
+            },
+            {
+                category: "11. 藩閥政府（有司専制）の要人たち (No.44)",
+                question: "廃藩置県前後の明治政府（藩閥政府・有司専制）において実権を握った薩長土肥4藩出身の要人の組み合わせとして、出身藩が誤っているものはどれか？",
+                correctAnswer: "肥前藩出身：山県有朋・伊藤博文・井上馨",
+                dummyAnswers: [
+                    "薩摩藩出身：西郷隆盛・大久保利通・黒田清隆",
+                    "長州藩出身：木戸孝允・伊藤博文・井上馨・山県有朋",
+                    "土佐藩出身：板垣退助・後藤象二郎 ／ 肥前藩出身：大隈重信・副島種臣・江藤新平"
+                ],
+                explanation: "伊藤博文・井上馨・山県有朋・木戸孝允は「長州藩」出身！肥前藩（佐賀藩）出身は大隈重信・副島種臣・江藤新平・大木喬任です。"
+            },
+            {
+                category: "12. 身分制度の改革：「四民平等」と身分解放令・壬申戸籍 (No.44)",
+                question: "明治政府が推進した封建的身分制度の整理（いわゆる「四民平等」）に関する説明として、誤っているものはどれか？",
+                correctAnswer: "旧大名や公卿はすべて「平民」に編入され、旧武士（士族・卒）も華族もいっさい存在しなくなった。",
+                dummyAnswers: [
+                    "公卿・諸侯（大名）を「華族」、旧武士を「士族」（下級武士は当初「卒」）、農工商の庶民を「平民」という族称に整理した。",
+                    "平民に苗字を名乗ることを許し、華士族と平民との通婚や職業・居住の自由を認めた。",
+                    "1871年に「身分解放令」を出してえた・非人などの呼称を廃止し、同年の戸籍法にもとづき翌1872年に全国統一の「壬申戸籍」を作成した。"
+                ],
+                explanation: "「四民平等」といっても皇族の下に「華族（約2800人）」「士族（約155万人）」「平民（人口の約93.4%）」という新しい族称（身分区分）が設けられました！"
+            },
+            {
+                category: "13. 秩禄処分と「士族の商法」・士族授産 (No.44)",
+                question: "旧武士（士族）に支給されていた家禄・賞典禄（秩禄）を段階的に廃止した「秩禄処分」に関する説明として、正しいものはどれか？",
+                correctAnswer: "1873年の秩禄奉還の法を経て、1876年に「金禄公債証書」を発行して禄制を全廃した結果、慣れない商売に失敗する「士族の商法」で大多数の士族が没落した。",
+                dummyAnswers: [
+                    "秩禄処分により士族の特権はすべて復活し、全国民の税金が直接士族の口座へ振り込まれるようになった。",
+                    "1876年にすべての士族に北海道の土地100万町歩が無料で与えられたため、不平士族の反乱は一度も起きなかった。",
+                    "金禄公債証書は発行されたその日に現金と全額交換できたため、下級士族は全員が大財閥の創業者となった。"
+                ],
+                explanation: "政府財政の約3割を占めていた秩禄を廃止するため、1873年秩禄奉還の法→1876年「金禄公債証書」支給による禄制全廃（秩禄処分）を断行！大多数の士族は困窮して「士族の商法」で没落し、一部は北海道の屯田兵などに従事しました。"
+            },
+            {
+                category: "14. 徴兵令（1873年）と免役規定・血税一揆 (No.44)",
+                question: "大村益次郎が構想し、山県有朋が実現させた「徴兵令（1873年1月公布）」およびその前年の「徴兵告諭（1872年11月）」に関する説明として、誤っているものはどれか？",
+                correctAnswer: "いっさいの例外や免役規定がなかったため、戸主や跡取り（嗣子）、官吏、学生であっても全員が必ず兵役に服さなければならなかった。",
+                dummyAnswers: [
+                    "長州藩の奇兵隊の経験などをふまえ、満20歳に達した男子に兵役の義務を課す「国民皆兵」の方針を打ち出した。",
+                    "戸主・嗣子（跡取り）・官吏・官立学校などの学生・代人料270円納入者などには広範な免役規定が設けられていたため、実際の負担は農家の二・三男に集中した。",
+                    "徴兵告諭にあった「血税（生血ヲ以テ国ニ報ズル）」という言葉を「本当に生き血を絞られる」と誤解した農民らが各地で「血税一揆」を起こした。"
+                ],
+                explanation: "1873年の徴兵令には「戸主・嗣子・官吏・学生・代人料270円」などの免役規定があったため、徴兵逃れが相次ぎ、農家の二・三男が主な対象となりました！"
+            },
+            {
+                category: "15. 警察制度の整備（邏卒→警視庁） (No.44)",
+                question: "明治初期における近代的警察制度の整備過程に関する説明として、正しいものはどれか？",
+                correctAnswer: "1871年に東京府に「邏卒（らそつ）」を置いて以後全国へ広げ、1872年に司法省が全国の警察を統轄したのち、1874年に内務省の統轄下に入り東京に「警視庁」が設置された。",
+                dummyAnswers: [
+                    "1871年に全国すべての町奉行所と岡っ引き制度が復活し、明治時代を通じて江戸時代と同じ警察組織が使われた。",
+                    "1874年に外務省が全国の警察を統轄し、東京に「京都守護職」が設置された。",
+                    "明治初期には警察組織はまったく存在せず、治安維持はすべてアメリカ軍とイギリス軍に委託されていた。"
+                ],
+                explanation: "警察制度は「1871年東京府に邏卒設置 → 1872年司法省統轄 → 1874年内務省（大久保利通が創設）統轄・東京に警視庁設置（初代大警視は川路利良）」という流れを覚えよう！"
+            },
+            {
+                category: "16. 史料読解：『王政復古の大号令』（1867年12月9日） (No.44)",
+                question: "次の史料の一節が示している歴史的出来事の名称として、正しいものはどれか？\n「徳川内府（慶喜）、従前御委任ノ大政返上、将軍職辞退ノ両条、今般断然聞シメサレ候……諸事神武創業ノ始メニ原ツキ、縉紳・武弁・堂上・地下ノ別無ク、至当ノ公議ヲ竭シ……自今摂関、幕府等廃絶、即今先ズ仮ニ総裁、議定、参与ノ三職ヲ置カレ、万機行ハセラルベク……」",
+                correctAnswer: "王政復古の大号令",
+                dummyAnswers: [
+                    "五箇条の誓文",
+                    "五榜の掲示",
+                    "廃藩置県の詔"
+                ],
+                explanation: "「摂関、幕府等廃絶」「総裁、議定、参与ノ三職ヲ置カレ」というキーワードから、1867年12月9日の『王政復古の大号令』と判断できます！"
+            },
+            {
+                category: "17. 史料読解：『五箇条の誓文』と『五榜の掲示』の比較 (No.44)",
+                question: "次の史料は1868年3月15日に発布された『五榜の掲示』の一部である。空欄［ ア ］［ イ ］に入る語句の正しい組み合わせはどれか？\n「第二札 定 何事ニ由ラズ宜シカラザル事ニ大勢申合セ候ヲ［ ア ］ト唱へ、［ ア ］シテ強テ願ヒ事企ルヲ強訴トイヒ、或ハ申合セ居町居村ヲ立退キ候ヲ［ イ ］ト申ス、堅ク御法度タリ。」",
+                correctAnswer: "ア：徒党 ／ イ：逃散",
+                dummyAnswers: [
+                    "ア：結社 ／ イ：参勤交代",
+                    "ア：株仲間 ／ イ：廃藩置県",
+                    "ア：議政官 ／ イ：大政奉還"
+                ],
+                explanation: "江戸時代の百姓一揆の取締り用語である「徒党（ととう）・強訴（ごうそ）・逃散（ちょうさん）」の禁止が、明治新政府の『五榜の掲示』第二札でもそのまま継承されました！"
+            },
+            {
+                category: "18. 史料読解：『徴兵告諭』（1872年11月） (No.44)",
+                question: "次の史料は1872年11月に発布された『徴兵告諭』の一節である。下線部「血税（ケツゼイ）」に関して発生した出来事として、正しいものはどれか？\n「人タルモノ固ヨリ心力ヲ尽シ国ニ報ゼザルベカラズ。西人之ヲ称シテ血税ト云フ。其生血ヲ以テ国ニ報ズルノ謂ナリ。」",
+                correctAnswer: "「生き血を絞られる」と誤解した農民らが、徴兵令に反対して各地で「血税一揆」を起こした。",
+                dummyAnswers: [
+                    "全国の華族が自分の血液を瓶に詰めて天皇に献上する運動が起こった。",
+                    "外国人が日本人の血液を買い取る貿易が横浜港で爆発的に増加した。",
+                    "血液型占いが大流行し、すべての官吏が血液型で採用されるようになった。"
+                ],
+                explanation: "『徴兵告諭』の「西人之ヲ称シテ血税ト云フ（西洋では兵役を血税と呼ぶ）」という比喩表現を文字通りに誤解した民衆が、各地で「血税一揆」を起こしました！"
+            },
+            {
+                category: "19. 明治初期の重要イベント年代順並び替え (No.44)",
+                question: "次の4つの出来事を年代の古い順（①→②→③→④）に正しく並べ替えたものはどれか？\nア：版籍奉還（薩長土肥4藩主建白・奉還命令）\nイ：王政復古の大号令・小御所会議\nウ：廃藩置県・身分解放令\nエ：五箇条の誓文・五榜の掲示・政体書",
+                correctAnswer: "イ（1867） → エ（1868） → ア（1869） → ウ（1871）",
+                dummyAnswers: [
+                    "イ（1867） → ア（1869） → エ（1868） → ウ（1871）",
+                    "エ（1868） → イ（1867） → ア（1869） → ウ（1871）",
+                    "イ（1867） → エ（1868） → ウ（1871） → ア（1869）"
+                ],
+                explanation: "1867年大政奉還・王政復古 → 1868年戊辰戦争開始・五箇条の誓文・五榜の掲示・政体書・明治改元 → 1869年箱館戦争終結・版籍奉還 → 1871年廃藩置県・身分解放令 → 1872年壬申戸籍・徴兵告諭 → 1873年徴兵令、の順は鉄板です！"
+            },
+            {
+                category: "20. 戊辰戦争の戦場と活躍・関係人物のマッチング (No.44)",
+                question: "戊辰戦争（1868〜69年）の戦場・事件と関係人物の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "鳥羽・伏見の戦い：伊井直弼と坂本龍馬が京都の池田屋で直接対決した。",
+                dummyAnswers: [
+                    "江戸無血開城会談：新政府軍の西郷隆盛と旧幕府側の勝海舟が江戸薩摩藩邸で会談した。",
+                    "上野戦争（彰義隊の戦い）：大村益次郎の指揮する新政府軍が上野寛永寺の彰義隊を1日で破った。",
+                    "長岡城の戦い（北越戦争）：局外中立を求めた長岡藩家老・河井継之助が新政府軍と交戦した。"
+                ],
+                explanation: "井伊直弼（1860年暗殺）も坂本龍馬（1867年暗殺）も戊辰戦争（1868年開始）の前すでに亡くなっています！鳥羽・伏見の戦いは薩長中心の新政府軍と旧幕府・会津・桑名軍の戦いです。"
+            },
+            {
+                category: "21. 明治政府の土地・地方支配の段階的変化 (No.44)",
+                question: "幕末から1871年までの地方支配体制の移り変わりを正しく表したものはどれか？",
+                correctAnswer: "幕藩体制（幕領と藩） → 府藩県三治制（1868年政体書） → 版籍奉還による知藩事制（1869年） → 廃藩置県による府知事・県令制（1871年）",
+                dummyAnswers: [
+                    "廃藩置県（1867年） → 版籍奉還（1868年） → 江戸幕府の再興（1871年）",
+                    "知藩事制（1867年） → 守護・地頭制（1868年） → 国司・郡司制（1871年）",
+                    "道州制（1868年） → 幕藩体制（1869年） → 藩閥連邦制（1871年）"
+                ],
+                explanation: "新政府はいきなり藩を廃止できず、「府藩県三治制（1868）→ 版籍奉還（1869）→ 廃藩置県（1871）」と3段階を踏んで中央集権体制を完成させました！"
+            },
+            {
+                category: "22. 維新の三傑と明治初期の軍事・制度改革 (No.44)",
+                question: "維新の三傑（西郷隆盛・大久保利通・木戸孝允）および大村益次郎の明治初期における役割として、正しいものはどれか？",
+                correctAnswer: "大久保利通と木戸孝允は版籍奉還や廃藩置県を主導し、大村益次郎は奇兵隊の経験をもとに近代的兵制（徴兵制）を構想した。",
+                dummyAnswers: [
+                    "西郷隆盛は旧幕府海軍を率いて五稜郭に立てこもり、最後まで明治政府と戦った。",
+                    "木戸孝允は五箇条の誓文に反対し、江戸幕府を復活させるために安政の大獄を行った。",
+                    "大村益次郎はキリスト教の宣教師として五榜の掲示を破り棄てた。"
+                ],
+                explanation: "大久保利通・木戸孝允（桂小五郎）・西郷隆盛の「維新の三傑」は版籍奉還・廃藩置県・御親兵設置など新政府の骨格を作り、大村益次郎（のち山県有朋）が近代陸軍・徴兵制の基礎を築きました。"
+            },
+            {
+                category: "23. 明治初期の社会・文化・暦・宗教政策 (No.44)",
+                question: "1868年（明治元年）に明治政府が実施した新しい制度や政策として、誤っているものはどれか？",
+                correctAnswer: "江戸時代と同じく、天皇の代が替わらなくても災害や吉事があるたびに何度も改元を行う制度を定めた。",
+                dummyAnswers: [
+                    "江戸を「東京」と改称し、事実上の東京遷都を行った。",
+                    "年号を「明治」と改め、天皇1代につき1つの年号を用いる「一世一元の制」を定めた。",
+                    "神道を国家の宗教的基盤とするため「神仏分離令」を発布した（これを機に全国で廃仏毀釈運動が起こった）。"
+                ],
+                explanation: "1868年の明治改元と同時に、それまでの頻繁な改元をやめ、天皇1代につき1つの元号を使う「一世一元の制」が定められました！"
+            },
+            {
+                category: "24. プリントNo.44 総合まとめ確認 (No.44)",
+                question: "プリントNo.44で学んだ「明治政府の成立と中央集権化のプロセス」の総括として、最も適切なものはどれか？",
+                correctAnswer: "王政復古の大号令と戊辰戦争の勝利によって旧幕府勢力を一掃した新政府は、五箇条の誓文で基本方針を示し、版籍奉還・廃藩置県・四民平等・秩禄処分・徴兵令・警察制度を通じて中央集権的な近代国家の土台を築いた。",
+                dummyAnswers: [
+                    "大政奉還によって徳川慶喜が初代内閣総理大臣に就任し、江戸幕府の封建制度や武士の特権（帯刀・家禄）をすべて維持したまま近代化を進めた。",
+                    "戊辰戦争で奥羽越列藩同盟が勝利したため、日本の首都は会津若松に移され、薩摩・長州の諸藩はすべて廃止された。",
+                    "廃藩置県後も各藩の知藩事が独自の軍隊と徴税権を持ち続けたため、日本は明治時代を通じて封建的な地方分権国家のままであった。"
+                ],
+                explanation: "王政復古・戊辰戦争による旧体制の打破から、版籍奉還・廃藩置県による領主権の解体、そして四民平等・秩禄処分・徴兵令・警察制度による国民統合まで、プリントNo.44の流れを完全にマスターしましたね！"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation card & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Render option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-xl border border-gray-200 bg-white hover:bg-teal-50 hover:border-teal-300 font-bold text-xs md:text-sm text-gray-700 transition-all flex items-center justify-between shadow-sm group';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-teal-700 group-hover:text-white text-gray-500 font-bold text-xs flex items-center justify-center transition-colors shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <span>${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-teal-700 transition-colors ml-2"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-teal-50', 'hover:border-teal-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-rose-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-rose-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-rose-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：明治政府の成立 完全マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！王政復古・戊辰戦争から五箇条の誓文・五榜の掲示・政体書、版籍奉還・廃藩置県、四民平等・秩禄処分、徴兵令・警察制度まで完璧にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-teal-100 text-teal-700 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！明治新政府が中央集権国家を作り上げていく重要なステップ（版籍奉還→廃藩置県、秩禄処分、徴兵令など）がしっかり整理できています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント44要点まとめ」ボタンから、版籍奉還と廃藩置県の違いや史料（王政復古の大号令・五榜の掲示・徴兵告諭）を再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'プリントNo.44をもう一度チェック！①王政復古と戊辰戦争、②五箇条の誓文・政体書・版籍奉還・廃藩置県、③四民平等・秩禄処分・徴兵令・警察制度を整理しよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
